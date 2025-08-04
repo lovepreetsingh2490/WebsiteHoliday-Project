@@ -1,0 +1,25 @@
+Project Overview
+A three-page responsive website for a holiday booking company, demonstrating mobile-first design and cross-device compatibility.
+
+Core Pages
+- index.html Main landing page with package overview
+- beach-package.html Tropical beach holiday package details
+- city-package.html European city break package with interactive features
+
+Key Features
+- Responsive Design: Mobile-first approach with 768px breakpoint
+- Interactive Elements: Booking forms, city selection, audio guides
+- Accessibility: ARIA labels, keyboard navigation, screen reader support
+- Rich Media: Image galleries, video placeholders, interactive maps
+
+Technical Implementation
+- HTML5: Semantic markup, form validation, accessibility features
+- CSS3: Grid/Flexbox layouts, custom properties, media queries
+- JavaScript: Mobile navigation, form handling, interactive content
+
+Setup Instructions
+1. Create WebsiteHoliday folder
+2. Save the three HTML files in the folder
+3. Open folder in Visual Studio Code
+4. Install Live Server extension
+5. Right-click index.html "Open with Live Server"

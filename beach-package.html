@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tropical Beach Paradise - WebsiteHoliday</title>
+    <meta name="description" content="Escape to paradise with our Tropical Beach Holiday package. 7 nights of luxury accommodation and endless beach activities.">
+    
+    <style>
+        /* Basic CSS Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* CSS Variables */
+        :root {
+            --primary-color: #2c5aa0;
+            --secondary-color: #f39c12;
+            --accent-color: #e74c3c;
+            --beach-blue: #3498db;
+            --beach-sand: #f4d03f;
+            --text-dark: #2c3e50;
+            --text-light: #ffffff;
+            --bg-light: #f8f9fa;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+        }
+
+        /* Header styles */
+        .header {
+            background: var(--primary-color);
+            color: var(--text-light);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-decoration: none;
+            color: var(--text-light);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            color: var(--text-light);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+        }
+
+        .nav-menu a:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero section */
+        .package-hero {
+            background: linear-gradient(rgba(52, 152, 219, 0.8), rgba(52, 152, 219, 0.8)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%233498db" width="1200" height="600"/><path fill="%23f4d03f" d="M0,400 Q300,350 600,400 T1200,400 L1200,600 L0,600 Z"/></svg>');
+            background-size: cover;
+            color: var(--text-light);
+            text-align: center;
+            padding: 4rem 1rem;
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero-content .price {
+            font-size: 2rem;
+            color: var(--beach-sand);
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Main content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .section {
+            padding: 3rem 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+            text-align: center;
+        }
+
+        /* Package details grid */
+        .package-details {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .details-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .booking-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .booking-card h3 {
+            color: var(--beach-blue);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .price-display {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .price-note {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Features grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .feature-box {
+            background: var(--beach-blue);
+            color: var(--text-light);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Gallery section */
+        .gallery {
+            background: white;
+            padding: 3rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin: 3rem 0;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .gallery-item {
+            aspect-ratio: 16/10;
+            border-radius: 8px;
+            cursor: pointer;
+            background: linear-gradient(45deg, var(--beach-blue), var(--beach-sand));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--text-light);
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        /* Booking form */
+        .booking-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 0.75rem;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--beach-blue);
+        }
+
+        .book-button {
+            background: var(--beach-blue);
+            color: var(--text-light);
+            border: none;
+            padding: 1rem;
+            border-radius: 6px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+
+        .book-button:hover {
+            background: var(--accent-color);
+        }
+
+        /* Navigation buttons */
+        .page-navigation {
+            background: var(--primary-color);
+            color: var(--text-light);
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .nav-button {
+            display: inline-block;
+            background: var(--secondary-color);
+            color: var(--text-light);
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 25px;
+            margin: 0 1rem;
+        }
+
+        .nav-button:hover {
+            background: var(--accent-color);
+        }
+
+        /* Mobile responsive */
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: block;
+            }
+
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--primary-color);
+                flex-direction: column;
+                padding: 1rem;
+                gap: 0;
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .nav-menu a {
+                display: block;
+                padding: 1rem;
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .package-details {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .booking-card {
+                position: static;
+                order: -1;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <a href="index.html" class="logo">🏖️ WebsiteHoliday</a>
+            <nav>
+                <ul class="nav-menu" id="nav-menu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#packages">Packages</a></li>
+                    <li><a href="#">Beach Holidays</a></li>
+                    <li><a href="city-package.html">City Breaks</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <button class="mobile-toggle" id="mobile-toggle">☰</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main content -->
+    <main>
+        <!-- Hero section -->
+        <section class="package-hero">
+            <div class="hero-content">
+                <h1>🏖️ Tropical Beach Paradise</h1>
+                <div class="price">From £599 per person</div>
+                <p>Escape to crystal clear waters, pristine sandy beaches, and unforgettable tropical adventures.</p>
+            </div>
+        </section>
+
+        <!-- Package details -->
+        <section class="section">
+            <div class="container">
+                <div class="package-details">
+                    <div class="details-content">
+                        <h2>Package Overview</h2>
+                        <p>Discover the ultimate tropical getaway with our carefully crafted beach paradise package. Spend seven incredible nights in a stunning beachfront location where turquoise waters meet golden sands.</p>
+                        
+                        <h3 style="margin: 2rem 0 1rem 0; color: var(--beach-blue);">What's Included</h3>
+                        <div class="features-grid">
+                            <div class="feature-box">
+                                <div class="feature-icon">🏨</div>
+                                <h4>Luxury Accommodation</h4>
+                                <p>7 nights in beachfront resort</p>
+                            </div>
+                            <div class="feature-box">
+                                <div class="feature-icon">🍽️</div>
+                                <h4>All Meals Included</h4>
+                                <p>Breakfast, lunch & dinner</p>
+                            </div>
+                            <div class="feature-box">
+                                <div class="feature-icon">🚗</div>
+                                <h4>Airport Transfers</h4>
+                                <p>Round-trip transportation</p>
+                            </div>
+                            <div class="feature-box">
+                                <div class="feature-icon">🏄</div>
+                                <h4>Beach Activities</h4>
+                                <p>Water sports & equipment</p>
+                            </div>
+                        </div>
+
+                        <!-- Video section -->
+                        <div style="margin: 3rem 0; text-align: center;">
+                            <h3 style="margin-bottom: 1rem;">Virtual Paradise Tour</h3>
+                            <div style="width: 100%; max-width: 500px; aspect-ratio: 16/9; background: linear-gradient(135deg, var(--beach-blue), var(--beach-sand)); border-radius: 12px; margin: 0 auto; display: flex; align-items: center; justify-content: center; color: white; font-size: 4rem; cursor: pointer;" onclick="alert('🎥 Virtual Tour: Experience the beauty of crystal clear waters, white sandy beaches, and tropical landscapes!')">
+                                🎥
+                            </div>
+                            <p style="margin-top: 1rem; color: #666;">Click to experience our virtual beach tour</p>
+                        </div>
+                    </div>
+
+                    <div class="booking-card">
+                        <h3>Book Your Paradise</h3>
+                        <div class="price-display">£599</div>
+                        <div class="price-note">per person, based on double occupancy</div>
+                        
+                        <form class="booking-form" onsubmit="handleBooking(event)">
+                            <div class="form-group">
+                                <label for="guests">Number of Guests</label>
+                                <select id="guests" name="guests" required>
+                                    <option value="">Select guests</option>
+                                    <option value="1">1 Guest</option>
+                                    <option value="2">2 Guests</option>
+                                    <option value="3">3 Guests</option>
+                                    <option value="4">4 Guests</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="room-type">Room Type</label>
+                                <select id="room-type" name="room-type" required>
+                                    <option value="">Select room</option>
+                                    <option value="standard">Standard Room</option>
+                                    <option value="deluxe">Deluxe Ocean View (+£100)</option>
+                                    <option value="suite">Beach Suite (+£250)</option>
+                                </select>
+                            </div>
+                            
+                            <button type="submit" class="book-button">Book Now</button>
+                        </form>
+                        
+                        <div style="margin-top: 1rem; font-size: 0.9rem; color: #666;">
+                            <p>✓ Instant confirmation</p>
+                            <p>✓ Free cancellation up to 48 hours</p>
+                            <p>✓ Best price guarantee</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery section -->
+        <section class="section">
+            <div class="container">
+                <div class="gallery">
+                    <h2 class="section-title">Experience Paradise</h2>
+                    <p style="text-align: center; margin-bottom: 2rem;">Explore the stunning beauty and exciting activities waiting for you</p>
+                    <div class="gallery-grid">
+                        <div class="gallery-item" onclick="alert('🌊 Crystal clear tropical waters - Perfect for swimming and snorkeling!')">
+                            🌊
+                        </div>
+                        <div class="gallery-item" onclick="alert('🏖️ Pristine sandy beaches - Relax on our beautiful white sand beaches!')">
+                            🏖️
+                        </div>
+                        <div class="gallery-item" onclick="alert('🏨 Luxury beachfront resort - Enjoy 5-star accommodation with ocean views!')">
+                            🏨
+                        </div>
+                        <div class="gallery-item" onclick="alert('🌅 Spectacular sunset views - Watch breathtaking sunsets every evening!')">
+                            🌅
+                        </div>
+                        <div class="gallery-item" onclick="alert('🚤 Water sports and activities - Jet skiing, parasailing, and boat trips!')">
+                            🚤
+                        </div>
+                        <div class="gallery-item" onclick="alert('🍹 Delicious tropical cuisine - Enjoy fresh seafood and tropical drinks!')">
+                            🍹
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation -->
+        <nav class="page-navigation">
+            <div class="container">
+                <a href="index.html" class="nav-button">← Back to Home</a>
+                <a href="city-package.html" class="nav-button">View City Breaks →</a>
+            </div>
+        </nav>
+    </main>
+
+    <!-- Footer -->
+    <footer style="background: var(--text-dark); color: var(--text-light); text-align: center; padding: 2rem 0;">
+        <div class="container">
+            <p>&copy; 2024 WebsiteHoliday. All rights reserved. Book your dream beach holiday today!</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile navigation toggle
+        document.getElementById('mobile-toggle').addEventListener('click', function() {
+            const navMenu = document.getElementById('nav-menu');
+            navMenu.classList.toggle('active');
+            this.textContent = navMenu.classList.contains('active') ? '✕' : '☰';
+        });
+
+        // Handle booking form submission
+        function handleBooking(event) {
+            event.preventDefault();
+            
+            const formData = new FormData(event.target);
+            const departure = formData.get('departure');
+            const guests = formData.get('guests');
+            const roomType = formData.get('room-type');
+            
+            if (departure && guests && roomType) {
+                // Calculate total price
+                let basePrice = 599;
+                let totalPrice = basePrice * parseInt(guests);
+                
+                if (roomType === 'deluxe') totalPrice += 100 * parseInt(guests);
+                if (roomType === 'suite') totalPrice += 250 * parseInt(guests);
+                
+                alert(`🏖️ Booking Summary:\nDeparture: ${departure}\nGuests: ${guests}\nRoom: ${roomType}\nTotal Price: £${totalPrice}\n\nThank you for your booking! You will receive confirmation shortly.`);
+                
+                // Reset form
+                event.target.reset();
+            }
+        }
+
+        // Set minimum date to today
+        document.addEventListener('DOMContentLoaded', function() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('departure-date').min = today;
+            
+            // Set default date to 1 month from now
+            const futureDate = new Date();
+            futureDate.setMonth(futureDate.getMonth() + 1);
+            document.getElementById('departure-date').value = futureDate.toISOString().split('T')[0];
+        });
+    </script>
+</body>
+</html>-group">
+                                <label for="departure-date">Departure Date</label>
+                                <input type="date" id="departure-date" name="departure" required>
+                            </div>
+                            
+                            <div class="form
